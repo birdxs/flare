@@ -1,4 +1,4 @@
-name: Publish flare-squirrel image
+name: Publish flare-flame image
 
 on:
   workflow_dispatch: {}
@@ -8,7 +8,7 @@ permissions:
   packages: write
 
 concurrency:
-  group: flare-fork-image-squirrel
+  group: flare-fork-image
   cancel-in-progress: false
 
 jobs:
@@ -64,11 +64,11 @@ jobs:
           tags: |
             ghcr.io/${{ github.repository_owner }}/flare-squirrel:${{ steps.meta.outputs.version }}
             ghcr.io/${{ github.repository_owner }}/flare-squirrel:latest
-            docker.io/${{ secrets.DOCKERHUB_USERNAME }}/flare-squirrel:${{ steps.meta.outputs.version }}
-            docker.io/${{ secrets.DOCKERHUB_USERNAME }}/flare-squirrel:latest
+            docker.io/${{ secrets.DOCKERHUB_USERNAME }}/flare:squirrel-${{ steps.meta.outputs.version }}
+            docker.io/${{ secrets.DOCKERHUB_USERNAME }}/flare:squirrel-latest
           build-args: |
             FLARE_VERSION=${{ steps.meta.outputs.version }}
             FLARE_COMMIT=${{ github.sha }}
             FLARE_BUILD_DATE=${{ steps.meta.outputs.date }}
-          cache-from: type=gha,scope=flare-squirrel
-          cache-to: type=gha,scope=flare-squirrel,mode=max
+          cache-from: type=gha,scope=flare-flame
+          cache-to: type=gha,scope=flare-flame,mode=max
