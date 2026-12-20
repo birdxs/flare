@@ -73,31 +73,16 @@ jobs:
           cache-from: type=gha,scope=flare-squirrel
           cache-to: type=gha,scope=flare-squirrel,mode=max
 
+      # ---------- 新增：同步项目摘要到 Docker Hub 仓库描述 ----------
       # Only the flame branch owns the unqualified flare:latest and
       # flare:<version> tags and the Docker Hub repository documentation.
       - name: Update Docker Hub repository description
         if: github.ref == 'refs/heads/main'
-        shell: bash
-        env:
-          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          login_response=$(curl -sS -H 'Content-Type: application/json' \
-            -d "{\"username\":\"${DOCKERHUB_USERNAME}\",\"password\":\"${DOCKERHUB_TOKEN}\"}" \
-            https://hub.docker.com/v2/users/login/)
-          token=$(printf '%s' "$login_response" | jq -r '.token // empty')
-          if [ -z "$token" ]; then
-            echo "Docker Hub login failed: $(printf '%s' "$login_response" | jq -c 'del(.token)' 2>/dev/null || printf '%s' "$login_response" | head -c 300)" >&2
-            exit 1
-          fi
-          jq -n \
-            --arg desc 'Flare 导航页个人 fork：火苗(flame-*)与橙色松鼠(squirrel-*)双图标镜像，GHCR 与 Docker Hub 同标签' \
-            --rawfile body docker/fork/hub/README.md \
-            '{description: $desc, full_description: $body}' > "$RUNNER_TEMP/hub-payload.json"
-          curl -fsSL -X PATCH \
-            -H "Authorization: JWT ${token}" \
-            -H 'Content-Type: application/json' \
-            -d @"$RUNNER_TEMP/hub-payload.json" \
-            "https://hub.docker.com/v2/repositories/${DOCKERHUB_USERNAME}/flare/" -o /dev/null
-          echo 'Docker Hub repository description updated'
+        uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa # v5.0.0
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: ${{ secrets.DOCKERHUB_USERNAME }}/flare
+          readme-filepath: ./docker/fork/hub/README.md
+          short-description: 'Flare 导航页个人 fork：火苗(flame-*)与橙色松鼠(squirrel-*)双图标镜像，GHCR 与 Docker Hub 同标签'
+      # -------------------------------------------------------------
