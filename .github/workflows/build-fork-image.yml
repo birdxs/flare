@@ -64,8 +64,8 @@ jobs:
           tags: |
             ghcr.io/${{ github.repository_owner }}/flare-flame:${{ steps.meta.outputs.version }}
             ghcr.io/${{ github.repository_owner }}/flare-flame:latest
-            docker.io/${{ secrets.DOCKERHUB_USERNAME }}/flare-flame:${{ steps.meta.outputs.version }}
-            docker.io/${{ secrets.DOCKERHUB_USERNAME }}/flare-flame:latest
+            docker.io/${{ secrets.DOCKERHUB_USERNAME }}/flare:flame-${{ steps.meta.outputs.version }}
+            docker.io/${{ secrets.DOCKERHUB_USERNAME }}/flare:flame-latest
           build-args: |
             FLARE_VERSION=${{ steps.meta.outputs.version }}
             FLARE_COMMIT=${{ github.sha }}
