@@ -1,12 +1,7 @@
-name: Build fork image (GHCR)
+name: Publish flare-flame image
 
 on:
-  workflow_dispatch:
-    inputs:
-      version:
-        description: Image tag, for example 0.6.15-flame1
-        required: true
-        default: 0.6.15-flame1
+  workflow_dispatch: {}
 
 permissions:
   contents: read
@@ -18,7 +13,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build and push multi-arch image
+    name: Build and push multi-arch image (GHCR + Docker Hub)
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -26,6 +21,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
@@ -40,10 +36,23 @@ jobs:
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Log in to Docker Hub
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: docker.io
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
       - name: Collect build metadata
         id: meta
         shell: bash
-        run: echo "date=$(date -u +%FT%T%z)" >> "$GITHUB_OUTPUT"
+        run: |
+          set -euo pipefail
+          version="$(git describe --tags --abbrev=0 --exclude='*-rc.*')"
+          {
+            echo "version=$version"
+            echo "date=$(date -u +%FT%T%z)"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Build and push
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
@@ -53,11 +62,13 @@ jobs:
           platforms: linux/amd64,linux/arm64,linux/arm/v7
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/flare:${{ inputs.version }}
-            ghcr.io/${{ github.repository_owner }}/flare:latest
+            ghcr.io/${{ github.repository_owner }}/flare-flame:${{ steps.meta.outputs.version }}
+            ghcr.io/${{ github.repository_owner }}/flare-flame:latest
+            docker.io/${{ secrets.DOCKERHUB_USERNAME }}/flare-flame:${{ steps.meta.outputs.version }}
+            docker.io/${{ secrets.DOCKERHUB_USERNAME }}/flare-flame:latest
           build-args: |
-            FLARE_VERSION=${{ inputs.version }}
+            FLARE_VERSION=${{ steps.meta.outputs.version }}
             FLARE_COMMIT=${{ github.sha }}
             FLARE_BUILD_DATE=${{ steps.meta.outputs.date }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=flare-flame
+          cache-to: type=gha,scope=flare-flame,mode=max
