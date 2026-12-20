@@ -64,11 +64,39 @@ jobs:
           tags: |
             ghcr.io/${{ github.repository_owner }}/flare:flame-${{ steps.meta.outputs.version }}
             ghcr.io/${{ github.repository_owner }}/flare:flame-latest
+            ghcr.io/${{ github.repository_owner }}/flare:${{ steps.meta.outputs.version }}
+            ghcr.io/${{ github.repository_owner }}/flare:latest
             docker.io/${{ secrets.DOCKERHUB_USERNAME }}/flare:flame-${{ steps.meta.outputs.version }}
             docker.io/${{ secrets.DOCKERHUB_USERNAME }}/flare:flame-latest
+            docker.io/${{ secrets.DOCKERHUB_USERNAME }}/flare:${{ steps.meta.outputs.version }}
+            docker.io/${{ secrets.DOCKERHUB_USERNAME }}/flare:latest
           build-args: |
             FLARE_VERSION=${{ steps.meta.outputs.version }}
             FLARE_COMMIT=${{ github.sha }}
             FLARE_BUILD_DATE=${{ steps.meta.outputs.date }}
           cache-from: type=gha,scope=flare-flame
           cache-to: type=gha,scope=flare-flame,mode=max
+
+      # Only the flame branch owns the unqualified flare:latest and
+      # flare:<version> tags and the Docker Hub repository documentation.
+      - name: Update Docker Hub repository description
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          token=$(curl -fsSL -H 'Content-Type: application/json' \
+            -d "{\"username\":\"${DOCKERHUB_USERNAME}\",\"password\":\"${DOCKERHUB_TOKEN}\"}" \
+            https://hub.docker.com/v2/users/login/ | jq -r .token)
+          jq -n \
+            --arg desc 'Flare 导航页个人 fork：火苗(flame-*)与橙色松鼠(squirrel-*)双图标镜像，GHCR 与 Docker Hub 同标签' \
+            --rawfile body docker/fork/hub/README.md \
+            '{description: $desc, full_description: $body}' > "$RUNNER_TEMP/hub-payload.json"
+          curl -fsSL -X PATCH \
+            -H "Authorization: JWT ${token}" \
+            -H 'Content-Type: application/json' \
+            -d @"$RUNNER_TEMP/hub-payload.json" \
+            "https://hub.docker.com/v2/repositories/${DOCKERHUB_USERNAME}/flare/" -o /dev/null
+          echo 'Docker Hub repository description updated'

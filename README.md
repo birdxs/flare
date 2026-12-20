@@ -12,6 +12,26 @@ It adds custom theme colors and themes that an instance brings itself, as theme 
 images and fonts; the bundled themes look as before. Read the [release and upgrade notes](docs/release-0.7.0.md) before updating.
 See the [documentation index](docs/README.md) for version scope and usage.
 
+## Fork image tags (flame / orange squirrel favicons)
+
+This fork builds container images that only differ from upstream in the page
+favicon: 0.6.x themes flatten the icon to a low-contrast monochrome silhouette
+in browser bookmarks, so this fork ships two color-preserving variants side by
+side:
+
+| Icon | Preview | Version tag | Default tag |
+|---|---|---|---|
+| Flame (0.5.2 classic) | <img src="docker/fork/hub/flame-256.png" width="48" alt="flame favicon" /> | `flare:flame-0.6.15` | `flare:flame-latest` |
+| Orange squirrel (0.6.x official artwork) | <img src="docker/fork/hub/squirrel-256.png" width="48" alt="orange squirrel favicon" /> | `flare:squirrel-0.6.15` | `flare:squirrel-latest` |
+
+The unqualified `flare:0.6.15` and `flare:latest` tags always point at the
+flame image. Docker Hub and GHCR use identical repository and tag names:
+
+```bash
+docker pull docker.io/birdxs/flare:flame-latest     # or ghcr.io/birdxs/flare:flame-latest
+docker pull docker.io/birdxs/flare:squirrel-latest  # or ghcr.io/birdxs/flare:squirrel-latest
+```
+
 ## Features
 
 **Simple**, **Fast**, **Lightweight** and super **Easy** to install and use.
