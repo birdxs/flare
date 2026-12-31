@@ -9,7 +9,7 @@
 | 图标 | 预览 | 版本标签 | 默认标签 |
 |---|---|---|---|
 | 🔥 火苗（0.5.2 经典款） | <img src="https://raw.githubusercontent.com/birdxs/flare/main/docker/fork/hub/flame-256.png" width="56" alt="flame icon" /> | `flare:flame-0.7.0` | `flare:flame-latest` |
-| 🐿️ 橙色松鼠（0.6.x 官方配色） | <img src="https://raw.githubusercontent.com/birdxs/flare/main/docker/fork/hub/squirrel-256.png" width="56" alt="squirrel icon" /> | `flare:squirrel-0.7.0` | `flare:squirrel-latest` |
+| 🐿️ 橙色松鼠（官方原始配色） | <img src="https://raw.githubusercontent.com/birdxs/flare/main/docker/fork/hub/squirrel-256.png" width="56" alt="squirrel icon" /> | `flare:squirrel-0.7.0` | `flare:squirrel-latest` |
 
 默认标签 `flare:0.7.0` 与 `flare:latest` 始终指向 **火苗** 镜像。
 

@@ -22,7 +22,7 @@ side:
 | Icon | Preview | Version tag | Default tag |
 |---|---|---|---|
 | Flame (0.5.2 classic) | <img src="docker/fork/hub/flame-256.png" width="48" alt="flame favicon" /> | `flare:flame-0.7.0` | `flare:flame-latest` |
-| Orange squirrel (0.6.x official artwork) | <img src="docker/fork/hub/squirrel-256.png" width="48" alt="orange squirrel favicon" /> | `flare:squirrel-0.7.0` | `flare:squirrel-latest` |
+| Orange squirrel (official 0.6.x artwork, original colors) | <img src="docker/fork/hub/squirrel-256.png" width="48" alt="orange squirrel favicon" /> | `flare:squirrel-0.7.0` | `flare:squirrel-latest` |
 
 The unqualified `flare:0.7.0` and `flare:latest` tags always point at the
 flame image. Docker Hub and GHCR use identical repository and tag names:
