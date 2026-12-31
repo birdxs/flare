@@ -38,4 +38,4 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           repository: ${{ secrets.DOCKERHUB_USERNAME }}/flare
           readme-filepath: ./docker/fork/hub/README.md
-          short-description: 'Flare 导航页 fork：火苗与橙色松鼠双图标镜像，两注册表同标签'
+          short-description: 'Flare 导航页个人 fork：火苗(flame-*)与橙色松鼠(squirrel-*)双图标镜像'
