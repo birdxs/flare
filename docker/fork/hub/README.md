@@ -8,10 +8,10 @@
 
 | 图标 | 预览 | 版本标签 | 默认标签 |
 |---|---|---|---|
-| 🔥 火苗（0.5.2 经典款） | <img src="https://raw.githubusercontent.com/birdxs/flare/main/docker/fork/hub/flame-256.png" width="56" alt="flame icon" /> | `flare:flame-0.6.15` | `flare:flame-latest` |
-| 🐿️ 橙色松鼠（0.6.x 官方配色） | <img src="https://raw.githubusercontent.com/birdxs/flare/main/docker/fork/hub/squirrel-256.png" width="56" alt="squirrel icon" /> | `flare:squirrel-0.6.15` | `flare:squirrel-latest` |
+| 🔥 火苗（0.5.2 经典款） | <img src="https://raw.githubusercontent.com/birdxs/flare/main/docker/fork/hub/flame-256.png" width="56" alt="flame icon" /> | `flare:flame-0.7.0` | `flare:flame-latest` |
+| 🐿️ 橙色松鼠（0.6.x 官方配色） | <img src="https://raw.githubusercontent.com/birdxs/flare/main/docker/fork/hub/squirrel-256.png" width="56" alt="squirrel icon" /> | `flare:squirrel-0.7.0` | `flare:squirrel-latest` |
 
-默认标签 `flare:0.6.15` 与 `flare:latest` 始终指向 **火苗** 镜像。
+默认标签 `flare:0.7.0` 与 `flare:latest` 始终指向 **火苗** 镜像。
 
 GHCR 与 Docker Hub 使用完全相同的仓库名和标签规则，任选其一拉取：
 
@@ -33,7 +33,7 @@ docker run -d --name flare -p 5005:5005 \
 ## 架构与构建
 
 - 多架构：`linux/amd64`、`linux/arm64`、`linux/arm/v7`
-- 版本号跟随上游发布，从 git tag 检出（如 `0.6.15`），并注入 `flare --version`
+- 版本号跟随上游发布，从 git tag 检出（如 `0.7.0`），并注入 `flare --version`
 - 由 GitHub Actions 从 fork 源码构建，同一镜像在两个注册表 digest 一致
 
 ## 来源与许可

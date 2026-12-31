@@ -76,17 +76,3 @@ jobs:
             FLARE_BUILD_DATE=${{ steps.meta.outputs.date }}
           cache-from: type=gha,scope=flare-flame
           cache-to: type=gha,scope=flare-flame,mode=max
-
-      # ---------- 新增：同步项目摘要到 Docker Hub 仓库描述 ----------
-      # Only the flame branch owns the unqualified flare:latest and
-      # flare:<version> tags and the Docker Hub repository documentation.
-      - name: Update Docker Hub repository description
-        if: github.ref == 'refs/heads/main'
-        uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa # v5.0.0
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-          repository: ${{ secrets.DOCKERHUB_USERNAME }}/flare
-          readme-filepath: ./docker/fork/hub/README.md
-          short-description: 'Flare 导航页 fork：火苗与橙色松鼠双图标镜像，两注册表同标签'
-      # -------------------------------------------------------------

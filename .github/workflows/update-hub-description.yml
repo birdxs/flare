@@ -1,0 +1,41 @@
+name: Update Docker Hub description
+
+# Publishes docker/fork/hub/README.md as the Docker Hub repository
+# description. Kept separate from the image build so documentation changes do
+# not require rebuilding images, and the flame branch owns the description.
+on:
+  workflow_dispatch: {}
+  push:
+    branches:
+      - main
+    paths:
+      - "docker/fork/hub/**"
+      - ".github/workflows/update-hub-description.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flare-hub-description
+  cancel-in-progress: true
+
+jobs:
+  description:
+    name: Publish repository description
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.repository_owner == 'birdxs'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Update Docker Hub repository description
+        uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa # v5.0.0
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: ${{ secrets.DOCKERHUB_USERNAME }}/flare
+          readme-filepath: ./docker/fork/hub/README.md
+          short-description: 'Flare 导航页 fork：火苗与橙色松鼠双图标镜像，两注册表同标签'
