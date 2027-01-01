@@ -21,10 +21,10 @@ side:
 
 | Icon | Preview | Version tag | Default tag |
 |---|---|---|---|
-| Flame (0.5.2 classic) | <img src="docker/fork/hub/flame-256.png" width="48" alt="flame favicon" /> | `flare:flame-0.7.0` | `flare:flame-latest` |
-| Orange squirrel (official 0.6.x artwork, original colors) | <img src="docker/fork/hub/squirrel-256.png" width="48" alt="orange squirrel favicon" /> | `flare:squirrel-0.7.0` | `flare:squirrel-latest` |
+| Flame (0.5.2 classic) | <img src="docker/fork/hub/flame-256.png" width="48" alt="flame favicon" /> | `flare:flame-0.7.1` | `flare:flame-latest` |
+| Orange squirrel (official 0.6.x artwork, original colors) | <img src="docker/fork/hub/squirrel-256.png" width="48" alt="orange squirrel favicon" /> | `flare:squirrel-0.7.1` | `flare:squirrel-latest` |
 
-The unqualified `flare:0.7.0` and `flare:latest` tags always point at the
+The unqualified `flare:0.7.1` and `flare:latest` tags always point at the
 flame image. Docker Hub and GHCR use identical repository and tag names:
 
 ```bash
@@ -50,7 +50,7 @@ See [Bookmark transfer](docs/bookmark-transfer.md) for usage and limits.
 
 ### Themes
 
-Fifteen themes are bundled. Since 0.7.0 the theme page also takes custom colors,
+Fifteen themes are bundled. Since 0.7.1 the theme page also takes custom colors,
 and an instance can bring themes of its own in a `themes` directory: a theme file
 sets colors, style tokens, values for light and dark and layout options, and a
 theme that is a directory adds a checked stylesheet, images and fonts. See
@@ -109,8 +109,8 @@ Echo is no longer part of the production dependency graph. See
 Published stable versions are available from both registries:
 
 ```sh
-docker pull soulteary/flare:0.7.0
-docker pull ghcr.io/soulteary/flare:0.7.0
+docker pull soulteary/flare:0.7.1
+docker pull ghcr.io/soulteary/flare:0.7.1
 ```
 
 Both images support `linux/amd64`, `linux/arm64`, `linux/arm/v7`, and
@@ -138,7 +138,7 @@ precedence, and rebuilding existing containers while preserving application data
 
 ### Accounts and private access
 
-**Version scope:** stable 0.7.0 includes persistent single-administrator accounts,
+**Version scope:** stable 0.7.1 includes persistent single-administrator accounts,
 session revocation and per-entry/category privacy. Stable 0.6.7 retains the legacy
 login model.
 Use [the documentation index](docs/README.md) to choose the matching instructions.
@@ -154,7 +154,7 @@ is prepared automatically. Anyone who can access the instance can modify content
 when the editor is enabled. Enable `FLARE_DISABLE_LOGIN=false` for protected
 management; add `FLARE_VISIBILITY=PRIVATE` for whole-site protection. Previously
 recorded private defaults remain effective. Published 0.6.8 used private defaults
-for new installations; 0.7.0 retains the restored behavior already present in 0.6.12.
+for new installations; 0.7.1 retains the restored behavior already present in 0.6.12.
 Persist the security directory as well as YAML. Read [accounts](docs/accounts.md),
 [configuration](docs/configuration.md), [upgrade/rollback](docs/login-private-upgrade.md),
 [backup/restore](docs/backup-restore.md) and [reverse proxies](docs/reverse-proxy.md)
