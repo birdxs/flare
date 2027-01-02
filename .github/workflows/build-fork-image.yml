@@ -48,7 +48,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          version="$(git describe --tags --abbrev=0 --exclude='*-rc.*')"
+          # Read the release version from the upstream repository instead of local
+          # tags, so this fork never needs to carry or push upstream tags (pushing
+          # them would trigger the upstream release workflows).
+          version="$(git ls-remote --tags --refs https://github.com/soulteary/flare 'refs/tags/0.*' \
+            | sed 's|.*refs/tags/||' \
+            | grep -Ev -- '-rc\.' \
+            | sort -V \
+            | tail -1)"
+          test -n "$version"
           {
             echo "version=$version"
             echo "date=$(date -u +%FT%T%z)"
